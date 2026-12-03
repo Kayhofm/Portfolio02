@@ -3,10 +3,13 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
 export default function Hero() {
+  // Animated files live in /images/hero/ as small copies and skip Vercel's image
+  // optimizer, which can't shrink animations and bills every byte it serves.
+
   // Design images for the top-right circle (smaller)
   const topCircleImages = [
     '/images/MetaGenUX.png',
-    '/images/Orion_recipeLossy.webp',
+    '/images/hero/Orion_recipe.webp',
     '/images/MetaRBMInitialApp01Square.webp',
     '/images/EchoHeroSquare.webp',
     '/images/Health_AP_Hero Page Devices-2Square.webp',
@@ -15,11 +18,11 @@ export default function Hero() {
 
   // Design images for the bottom-left circle (larger)
   const bottomCircleImages = [
-    '/images/MetaCupAnimationLossy.webp',
-    '/images/MetaColorcubeLossy.webp',
-    '/images/MetaCounterAnimationLossy.webp',
-    '/images/MetaButtonPeek.gif',
-    '/images/MetaDoorAnimationLossy.webp'
+    '/images/hero/MetaCupAnimation.webp',
+    '/images/hero/MetaColorcube.webp',
+    '/images/hero/MetaCounterAnimation.webp',
+    '/images/hero/MetaButtonPeek.webp',
+    '/images/hero/MetaDoorAnimation.webp'
   ]
 
   const [currentTopImage, setCurrentTopImage] = useState(0)
@@ -127,6 +130,7 @@ export default function Hero() {
               <div className="absolute top-4 right-4 w-28 h-28 rounded-full overflow-hidden shadow-lg border-0 border-white/20">
                 <Image
                   src={topCircleImages[currentTopImage]}
+                  unoptimized={topCircleImages[currentTopImage].startsWith('/images/hero/')}
                   alt="Design work sample"
                   fill
                   className="object-cover transition-opacity duration-500"
@@ -136,6 +140,7 @@ export default function Hero() {
               <div className="absolute bottom-4 left-4 w-36 h-36 rounded-full overflow-hidden shadow-lg border-0 border-white/20">
                 <Image
                   src={bottomCircleImages[currentBottomImage]}
+                  unoptimized={bottomCircleImages[currentBottomImage].startsWith('/images/hero/')}
                   alt="Design work sample"
                   fill
                   className="object-cover transition-opacity duration-500"

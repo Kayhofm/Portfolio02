@@ -43,6 +43,7 @@ export default function ProjectCard({
               src={image}
               alt={title}
               fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
               className={cropClass}
             />
           ) : (

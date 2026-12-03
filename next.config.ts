@@ -3,6 +3,11 @@ import createMDX from '@next/mdx'
 
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
+  images: {
+    // Keep optimized images cached for 31 days to limit Vercel image usage.
+    // To replace an image sooner, give the new file a new name.
+    minimumCacheTTL: 2678400,
+  },
   eslint: {
     // Disable ESLint during builds
     ignoreDuringBuilds: true,
